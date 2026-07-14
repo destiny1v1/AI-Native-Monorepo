@@ -1,0 +1,14 @@
+{
+  "name": "ai-native-monorepo",
+  "private": true,
+  "scripts": {
+    "validate:spec": "python .ai-spec/scripts/validate_ai_ses.py",
+    "validate:platform": "python .platform/tools/validate_platform.py",
+    "detect": "python .platform/tools/detect_changed_domains.py",
+    "guard": "python .platform/tools/architecture_guard.py"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}

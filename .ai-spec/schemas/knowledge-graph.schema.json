@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/ai-ses/knowledge-graph.schema.json",
+  "title": "AI-SES Knowledge Graph",
+  "type": "object",
+  "required": ["project", "domains", "modules", "relationships"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["id", "name", "purpose"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "purpose": { "type": "string" },
+        "owners": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "domains": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/domain" }
+    },
+    "modules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/module" }
+    },
+    "shared_utilities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/capability" }
+    },
+    "infrastructure": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/capability" }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relationship" }
+    },
+    "adrs": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": { "type": "object" }
+    }
+  },
+  "$defs": {
+    "domain": {
+      "type": "object",
+      "required": ["id", "name", "purpose", "owner"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "purpose": { "type": "string" },
+        "owner": { "type": "string" },
+        "modules": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "module": {
+      "type": "object",
+      "required": ["id", "name", "domain", "path", "owner", "purpose", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "domain": { "type": "string" },
+        "path": { "type": "string" },
+        "owner": { "type": "string" },
+        "purpose": { "type": "string" },
+        "status": {
+          "enum": ["proposed", "active", "deprecated", "removed"]
+        },
+        "non_goals": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "public_apis": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tests": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "capability": {
+      "type": "object",
+      "required": ["id", "path", "owner", "purpose"],
+      "properties": {
+        "id": { "type": "string" },
+        "path": { "type": "string" },
+        "owner": { "type": "string" },
+        "purpose": { "type": "string" },
+        "non_goals": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["from", "type", "to"],
+      "properties": {
+        "from": { "type": "string" },
+        "type": {
+          "enum": [
+            "owns",
+            "depends_on",
+            "exposes",
+            "consumes",
+            "implements",
+            "replaces",
+            "deprecated_by",
+            "governed_by",
+            "tested_by"
+          ]
+        },
+        "to": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

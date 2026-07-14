@@ -1,0 +1,13 @@
+kind: keyref
+version: 1
+environment: production
+role: readonly
+type: redis
+provider: env
+secret: PROD_READONLY_REDIS_URL
+target: .platform/local/identity/production/readonly/redis/credential
+permissions:
+  - ssh:readonly
+rotation:
+  owner: ops
+  interval_days: 90

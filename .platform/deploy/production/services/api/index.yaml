@@ -1,0 +1,8 @@
+name: api
+environment: production
+container: platform-api
+permission: readonly
+logs:
+  command: docker compose logs api
+status:
+  command: docker compose ps api

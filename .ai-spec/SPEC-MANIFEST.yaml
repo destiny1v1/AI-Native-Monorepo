@@ -1,0 +1,97 @@
+specification:
+  id: AI-SES
+  name: AI Software Engineering Specification
+  version: 1.0.0
+  status: stable-candidate
+  language: en-US
+  encoding: UTF-8-no-BOM
+  purpose: >
+    A reusable engineering standard that guides AI coding assistants to build
+    enterprise-grade software with long-term maintainability.
+
+normative_keywords:
+  MUST: Mandatory; violations block implementation or merge unless waived.
+  SHOULD: Recommended; deviations require written justification.
+  MAY: Optional; use when beneficial.
+  MUST_NOT: Forbidden; violations are defects unless waived.
+
+core_outcomes:
+  - prevent_giant_files
+  - prevent_god_objects
+  - prevent_duplicate_business_logic
+  - prevent_duplicate_utilities
+  - prevent_duplicate_apis
+  - prevent_circular_dependencies
+  - prevent_unclear_project_structure
+  - prevent_inconsistent_naming
+  - prevent_random_folder_organization
+  - prevent_over_engineering
+  - prevent_under_engineering
+  - prevent_architecture_erosion
+  - prevent_inconsistent_coding_style
+  - prevent_context_loss
+  - prevent_ai_from_creating_code_without_understanding_project
+  - prevent_implementation_before_searching_existing_implementations
+  - prevent_multiple_implementations_for_same_capability
+  - prevent_generic_folders
+  - prevent_files_with_multiple_responsibilities
+  - prevent_unjustified_architecture_changes
+
+required_chapters:
+  - chapters/00-core-standard.md
+  - chapters/01-project-awareness.md
+  - chapters/02-folder-first-architecture.md
+  - chapters/03-responsibility-and-complexity.md
+  - chapters/04-knowledge-graph.md
+  - chapters/05-engineering-conventions.md
+  - chapters/06-ai-workflow-and-review.md
+  - chapters/07-evolution-and-waivers.md
+  - chapters/08-aida-domain-architecture.md
+  - chapters/09-backend-and-context-isolation.md
+  - chapters/10-testing-and-artifact-isolation.md
+  - chapters/11-platform-cicd-delivery.md
+  - chapters/12-ai-operations-permission-model.md
+  - chapters/13-identity-zero-onboarding.md
+  - chapters/14-ai-native-monorepo-architecture.md
+
+required_templates:
+  - templates/KNOWLEDGE_GRAPH.yaml
+  - templates/MODULE.md
+  - templates/DOMAIN.md
+  - templates/BACKEND_DOMAIN.md
+  - templates/TESTING_POLICY.md
+  - templates/SERVER_PROFILE.md
+  - templates/PIPELINE_POLICY.md
+  - templates/PLAYBOOK.md
+  - templates/IDENTITY_MANIFEST.md
+  - templates/KEYREF.md
+  - templates/IDENTITY_BOOTSTRAP.md
+  - templates/DOMAIN_MANIFEST.md
+  - templates/ADR.md
+  - templates/API.md
+  - templates/AI_CONTEXT.md
+  - templates/EXCEPTION.md
+
+required_schemas:
+  - schemas/knowledge-graph.schema.json
+
+required_checklists:
+  - checklists/pre-implementation.md
+  - checklists/code-review.md
+  - checklists/domain-boundary-review.md
+  - checklists/backend-domain-review.md
+  - checklists/context-isolation-review.md
+  - checklists/testing-context-review.md
+  - checklists/cicd-review.md
+  - checklists/operations-permission-review.md
+  - checklists/identity-zero-onboarding-review.md
+  - checklists/monorepo-control-plane-review.md
+  - checklists/architecture-review.md
+  - checklists/ai-agent-runbook.md
+
+governance:
+  owner: Architecture Council or designated maintainers
+  review_cycle: quarterly
+  compatibility_policy: semantic-versioning
+  waiver_expiration_default_days: 90
+  minimum_adoption_level: Level 1

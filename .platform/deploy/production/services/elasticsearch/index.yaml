@@ -1,0 +1,8 @@
+name: elasticsearch
+environment: production
+container: elasticsearch
+permission: readonly
+logs:
+  command: docker compose logs elasticsearch
+status:
+  command: docker compose ps elasticsearch

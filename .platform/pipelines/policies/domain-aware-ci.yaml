@@ -1,0 +1,16 @@
+detect:
+  domains:
+    - domains/*
+    - internal/domains/*
+  apps:
+    - apps/*
+  shared:
+    - shared/*
+    - internal/shared/*
+
+global_triggers:
+  - .platform/**
+  - .ai-spec/**
+  - go.mod
+  - package.json
+  - pnpm-lock.yaml

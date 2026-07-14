@@ -1,0 +1,7 @@
+services:
+  api:
+    image: your-registry/platform-api:${IMAGE_TAG}
+    env_file:
+      - ../../environments/production.env
+  gateway:
+    image: your-registry/platform-gateway:${IMAGE_TAG}

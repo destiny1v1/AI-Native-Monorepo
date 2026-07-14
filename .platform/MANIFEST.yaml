@@ -1,0 +1,54 @@
+version: 1.0
+name: ai-native-monorepo
+specification: ANES
+
+entry:
+  ai_rules: .platform/ai/rules
+  runtime: .platform/runtime
+  deployment: .platform/deploy
+  architecture: .platform/architecture
+  identity: .platform/identity
+  manifests: .platform/manifests
+  playbooks: .platform/playbooks
+
+control_plane:
+  platform: .platform
+  domains: domains
+
+data_plane:
+  apps: apps
+  shared: shared
+  packages: packages
+
+domains:
+  wallet: domains/wallet/manifest.yaml
+  user: domains/user/manifest.yaml
+  order: domains/order/manifest.yaml
+
+shared:
+  frontend:
+    - shared/ui
+    - shared/hooks
+    - shared/network
+    - shared/theme
+  backend:
+    - shared/logger
+    - shared/config
+    - shared/types
+
+default_workflow:
+  - read_ai_rules
+  - read_platform_manifest
+  - locate_domain_manifest
+  - read_mapped_runtime_paths
+  - modify_domain_only
+  - run_affected_tests
+  - commit
+  - ci_cd
+
+context_policy:
+  minimum_context: true
+  avoid_by_default:
+    - unrelated domains
+    - tests
+    - full repository scan

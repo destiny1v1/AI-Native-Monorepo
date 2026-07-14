@@ -1,0 +1,13 @@
+# Real secrets must not be committed.
+deploy/**/ssh/id_ed25519
+deploy/**/ssh/*.pem
+deploy/**/ssh/*.key
+deploy/**/ssh/config
+environments/*.env
+!environments/*.env.example
+!deploy/**/ssh/*.example
+local/**
+!local/README.md
+identity/**/id_ed25519
+identity/**/*.pem
+identity/**/*.key

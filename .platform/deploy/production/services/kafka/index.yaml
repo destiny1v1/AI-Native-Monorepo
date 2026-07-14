@@ -1,0 +1,8 @@
+name: kafka
+environment: production
+container: kafka
+permission: readonly
+logs:
+  command: docker compose logs kafka
+status:
+  command: docker compose ps kafka

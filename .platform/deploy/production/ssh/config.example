@@ -1,0 +1,6 @@
+Host production
+  HostName ${PROD_HOST}
+  User ${PROD_USER}
+  Port 22
+  IdentityFile .platform/deploy/production/ssh/id_ed25519
+  IdentitiesOnly yes

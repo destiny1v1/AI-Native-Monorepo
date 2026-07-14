@@ -1,0 +1,19 @@
+environment: development
+role: deploy
+owner: ci_cd
+default: deny_human_and_ai_direct_use
+
+allowed:
+  ci:
+    - deploy
+    - rollback
+
+forbidden:
+  ai_interactive:
+    - ssh
+    - shell
+    - manual_deploy
+
+notes:
+  - Deploy identity is for CI/CD only.
+  - AI Release may trigger approved CI/CD workflows, but must not use deploy keys directly.

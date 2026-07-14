@@ -1,0 +1,25 @@
+name: AIDA CI Template
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  aida:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate AI-SES
+        run: python .ai-spec/scripts/validate_ai_ses.py
+      - name: Validate platform
+        run: python .platform/tools/validate_platform.py
+      - name: Detect affected scope
+        run: python .platform/tools/detect_changed_domains.py
+      - name: Architecture guard
+        run: python .platform/tools/architecture_guard.py

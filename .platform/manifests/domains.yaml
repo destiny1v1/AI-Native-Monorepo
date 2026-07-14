@@ -1,0 +1,22 @@
+wallet:
+  manifest: domains/wallet/manifest.yaml
+  frontend:
+    admin: apps/admin/src/domains/wallet
+    web: apps/web/src/domains/wallet
+  backend:
+    api: apps/api/internal/domains/wallet
+    worker: apps/worker/internal/domains/wallet
+
+user:
+  manifest: domains/user/manifest.yaml
+  frontend:
+    admin: apps/admin/src/domains/user
+  backend:
+    api: apps/api/internal/domains/user
+
+order:
+  manifest: domains/order/manifest.yaml
+  frontend:
+    admin: apps/admin/src/domains/order
+  backend:
+    api: apps/api/internal/domains/order

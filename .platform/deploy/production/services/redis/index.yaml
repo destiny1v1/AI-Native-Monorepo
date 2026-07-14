@@ -1,0 +1,8 @@
+name: redis
+environment: production
+container: redis
+permission: readonly
+logs:
+  command: docker compose logs redis
+status:
+  command: docker compose ps redis

@@ -1,0 +1,23 @@
+roles:
+  ai_developer:
+    source_code: write
+    production_ssh: readonly
+    database: readonly
+    deploy: none
+  ai_ops:
+    source_code: none
+    production_ssh: readonly
+    docker: readonly
+    kubernetes: readonly
+    database: readonly
+  ai_release:
+    ci: trigger
+    deploy: ci_only
+    rollback: ci_only
+
+production_policy:
+  source_of_truth: true
+  source_of_change: false
+  changes_must_flow_through:
+    - git
+    - ci_cd

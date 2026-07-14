@@ -1,0 +1,17 @@
+api:
+  container: platform-api
+  port: 8080
+  health: /health
+  log: docker compose logs api
+gateway:
+  container: gateway
+  port: 80
+  log: docker compose logs gateway
+redis:
+  container: redis
+  port: 6379
+  log: docker compose logs redis
+mysql:
+  container: mysql
+  port: 3306
+  log: docker compose logs mysql

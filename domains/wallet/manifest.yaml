@@ -1,0 +1,42 @@
+version: 1
+name: wallet
+display_name: Wallet
+description: Wallet business domain.
+
+owner:
+  team: wallet-team
+  contact: wallet@example.com
+
+runtime:
+  frontend:
+    admin: apps/admin/src/domains/wallet
+    web: apps/web/src/domains/wallet
+  backend:
+    api: apps/api/internal/domains/wallet
+    worker: apps/worker/internal/domains/wallet
+
+tests:
+  frontend: tests/frontend/wallet
+  backend: tests/backend/wallet
+  integration: tests/integration/wallet
+
+api:
+  openapi: domains/wallet/api.yaml
+
+database:
+  manifest: domains/wallet/database.yaml
+
+events:
+  manifest: domains/wallet/events.yaml
+
+permissions:
+  manifest: domains/wallet/permissions.yaml
+
+menus:
+  manifest: domains/wallet/menus.yaml
+
+deploy:
+  services:
+    - admin
+    - api
+    - worker

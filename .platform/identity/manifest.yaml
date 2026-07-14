@@ -1,0 +1,44 @@
+version: 1
+project: platform
+
+principles:
+  zero_onboarding: true
+  production_source_of_truth: true
+  production_source_of_change: false
+  raw_long_lived_secrets_in_git: false
+
+environments:
+  production:
+    default_role: readonly
+    roles:
+      readonly:
+        description: AI diagnostics only.
+        identities:
+          - ssh
+          - mysql
+          - redis
+          - docker
+          - kubernetes
+      deploy:
+        description: CI/CD deployment only.
+        identities:
+          - ssh
+          - docker_registry
+  staging:
+    default_role: readonly
+    roles:
+      readonly: {}
+      deploy: {}
+  development:
+    default_role: readonly
+    roles:
+      readonly: {}
+      deploy: {}
+
+bootstrap:
+  local_target_root: .platform/local/identity
+  providers:
+    - env
+    - local-secure-store
+    - vault
+    - ci-secrets

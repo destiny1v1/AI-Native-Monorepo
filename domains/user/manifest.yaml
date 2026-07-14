@@ -1,0 +1,42 @@
+version: 1
+name: user
+display_name: User
+description: User business domain.
+
+owner:
+  team: user-team
+  contact: user@example.com
+
+runtime:
+  frontend:
+    admin: apps/admin/src/domains/user
+    web: apps/web/src/domains/user
+  backend:
+    api: apps/api/internal/domains/user
+    worker: apps/worker/internal/domains/user
+
+tests:
+  frontend: tests/frontend/user
+  backend: tests/backend/user
+  integration: tests/integration/user
+
+api:
+  openapi: domains/user/api.yaml
+
+database:
+  manifest: domains/user/database.yaml
+
+events:
+  manifest: domains/user/events.yaml
+
+permissions:
+  manifest: domains/user/permissions.yaml
+
+menus:
+  manifest: domains/user/menus.yaml
+
+deploy:
+  services:
+    - admin
+    - api
+    - worker

@@ -1,0 +1,65 @@
+project:
+  id: example-project
+  name: Example Project
+  purpose: Describe the product or system purpose.
+  owners:
+    - team: Architecture
+      contact: architecture@example.com
+
+domains:
+  - id: auth
+    name: Authentication
+    purpose: Identity verification and session lifecycle.
+    owner: identity-team
+    modules:
+      - auth-session
+
+modules:
+  - id: auth-session
+    name: Auth Session
+    domain: auth
+    path: src/auth/session
+    owner: identity-team
+    status: active
+    purpose: Owns session creation, validation, refresh, and revocation.
+    non_goals:
+      - Role authorization
+      - User profile management
+    public_apis:
+      - id: create-session
+        type: function
+        signature: createSession(credentials)
+        path: src/auth/session/index.ts
+    dependencies:
+      - platform-crypto
+    tests:
+      - src/auth/session/session.test.ts
+
+shared_utilities:
+  - id: platform-date
+    path: src/platform/date
+    owner: platform-team
+    purpose: Timezone-safe date parsing and formatting.
+    non_goals:
+      - Billing settlement calendars
+
+infrastructure:
+  - id: platform-crypto
+    path: src/platform/crypto
+    owner: platform-team
+    purpose: Cryptographic primitives and secure token generation.
+
+relationships:
+  - from: auth-session
+    type: depends_on
+    to: platform-crypto
+  - from: auth-session
+    type: exposes
+    to: create-session
+
+adrs:
+  - id: ADR-0001
+    title: Example architecture decision
+    path: docs/adr/0001-example.md
+
+exceptions: []

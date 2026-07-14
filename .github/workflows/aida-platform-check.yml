@@ -1,0 +1,21 @@
+name: AIDA Platform Check
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  validate-platform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate AI-SES spec
+        run: python .ai-spec/scripts/validate_ai_ses.py
+      - name: Validate .platform structure
+        run: python .platform/tools/validate_platform.py
+      - name: Detect affected scope
+        run: python .platform/tools/detect_changed_domains.py || true

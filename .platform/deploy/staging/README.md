@@ -1,0 +1,3 @@
+# Staging
+
+Environment profile placeholder.

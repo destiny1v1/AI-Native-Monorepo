@@ -1,0 +1,42 @@
+version: 1
+name: order
+display_name: Order
+description: Order business domain.
+
+owner:
+  team: order-team
+  contact: order@example.com
+
+runtime:
+  frontend:
+    admin: apps/admin/src/domains/order
+    web: apps/web/src/domains/order
+  backend:
+    api: apps/api/internal/domains/order
+    worker: apps/worker/internal/domains/order
+
+tests:
+  frontend: tests/frontend/order
+  backend: tests/backend/order
+  integration: tests/integration/order
+
+api:
+  openapi: domains/order/api.yaml
+
+database:
+  manifest: domains/order/database.yaml
+
+events:
+  manifest: domains/order/events.yaml
+
+permissions:
+  manifest: domains/order/permissions.yaml
+
+menus:
+  manifest: domains/order/menus.yaml
+
+deploy:
+  services:
+    - admin
+    - api
+    - worker

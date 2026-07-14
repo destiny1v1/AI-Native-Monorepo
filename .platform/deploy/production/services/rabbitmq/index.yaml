@@ -1,0 +1,8 @@
+name: rabbitmq
+environment: production
+container: rabbitmq
+permission: readonly
+logs:
+  command: docker compose logs rabbitmq
+status:
+  command: docker compose ps rabbitmq

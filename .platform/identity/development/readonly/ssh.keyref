@@ -1,0 +1,13 @@
+kind: keyref
+version: 1
+environment: development
+role: readonly
+type: ssh
+provider: env
+secret: DEVELOPMENT_READONLY_SSH_KEY
+target: .platform/local/identity/development/readonly/ssh/id_ed25519
+permissions:
+  - ssh:readonly
+rotation:
+  owner: ops
+  interval_days: 90

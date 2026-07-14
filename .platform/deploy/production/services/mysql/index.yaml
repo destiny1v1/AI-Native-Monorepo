@@ -1,0 +1,8 @@
+name: mysql
+environment: production
+container: mysql
+permission: readonly
+logs:
+  command: docker compose logs mysql
+status:
+  command: docker compose ps mysql

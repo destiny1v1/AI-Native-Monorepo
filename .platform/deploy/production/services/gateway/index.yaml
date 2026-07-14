@@ -1,0 +1,8 @@
+name: gateway
+environment: production
+container: gateway
+permission: readonly
+logs:
+  command: docker compose logs gateway
+status:
+  command: docker compose ps gateway

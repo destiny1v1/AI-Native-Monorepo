@@ -1,0 +1,13 @@
+kind: keyref
+version: 1
+environment: production
+role: readonly
+type: kubernetes
+provider: env
+secret: PROD_READONLY_KUBECONFIG
+target: .platform/local/identity/production/readonly/kubernetes/credential
+permissions:
+  - ssh:readonly
+rotation:
+  owner: ops
+  interval_days: 90

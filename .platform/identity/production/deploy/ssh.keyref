@@ -1,0 +1,11 @@
+kind: keyref
+version: 1
+environment: production
+role: deploy
+type: ssh
+provider: ci-secrets
+secret: PROD_DEPLOY_SSH_KEY
+target: ci-runtime-only
+permissions:
+  - ci:deploy
+  - ci:rollback

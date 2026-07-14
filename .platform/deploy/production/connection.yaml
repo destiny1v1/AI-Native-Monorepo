@@ -1,0 +1,54 @@
+name: production
+environment: production
+
+server:
+  host: ${PROD_HOST}
+  port: 22
+  user: ${PROD_USER}
+
+roles:
+  - gateway
+  - api
+  - mysql
+  - redis
+  - rabbitmq
+  - kafka
+  - elasticsearch
+
+ssh:
+  key: ssh/id_ed25519
+  known_hosts: ssh/known_hosts
+
+working_directory: /data/platform
+
+docker:
+  compose: docker compose
+  compose_file: docker/docker-compose.prod.yml
+
+permissions:
+  ai_default: readonly
+  deploy: ci_only
+
+logs:
+  api:
+    command: docker compose logs api
+  gateway:
+    command: docker compose logs gateway
+  redis:
+    command: docker compose logs redis
+  mysql:
+    command: docker compose logs mysql
+
+commands:
+  status:
+    command: docker compose ps
+    permission: readonly
+  healthcheck:
+    command: scripts/healthcheck.sh
+    permission: readonly
+  deploy:
+    command: scripts/deploy.sh
+    permission: ci_only
+  rollback:
+    command: scripts/rollback.sh
+    permission: ci_only

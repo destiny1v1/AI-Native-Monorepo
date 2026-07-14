@@ -1,0 +1,65 @@
+environment: staging
+role: readonly
+default: allow_readonly
+
+allowed:
+  ssh:
+    - login
+  shell:
+    - cat
+    - grep
+    - tail
+    - less
+    - ps
+    - top
+    - netstat
+    - ss
+  docker:
+    - ps
+    - logs
+    - inspect
+  kubernetes:
+    - get
+    - describe
+    - logs
+  mysql:
+    - SELECT
+    - SHOW
+    - EXPLAIN
+  redis:
+    - GET
+    - MGET
+    - SCAN
+    - INFO
+
+forbidden:
+  shell:
+    - rm
+    - mv
+    - cp
+    - vim
+    - nano
+    - sed -i
+    - reboot
+    - shutdown
+  docker:
+    - restart
+    - stop
+    - exec
+    - compose up
+    - compose down
+  kubernetes:
+    - apply
+    - delete
+    - patch
+    - exec
+  mysql:
+    - INSERT
+    - UPDATE
+    - DELETE
+    - ALTER
+    - DROP
+  redis:
+    - DEL
+    - FLUSHALL
+    - FLUSHDB

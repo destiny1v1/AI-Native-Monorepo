@@ -1,0 +1,13 @@
+kind: keyref
+version: 1
+environment: staging
+role: readonly
+type: ssh
+provider: env
+secret: STAGING_READONLY_SSH_KEY
+target: .platform/local/identity/staging/readonly/ssh/id_ed25519
+permissions:
+  - ssh:readonly
+rotation:
+  owner: ops
+  interval_days: 90
